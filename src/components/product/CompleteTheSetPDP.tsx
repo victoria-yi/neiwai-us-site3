@@ -16,21 +16,14 @@ export default function CompleteTheSetPDP({ products, subtitle }: CompleteTheSet
   return (
     <section className="border-t border-sand bg-white" data-section="complete-the-set">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-20 py-14 lg:py-20">
-        {/* Header: title + optional subtitle — Negative-style, NEIWAI typography */}
+        {/* Header: left-aligned, title only — matches You may also like */}
         <FadeIn>
-          <div className="mb-1">
-            <h2 className="font-display text-[22px] lg:text-[26px] font-light text-ink tracking-tight">
-              Complete the set
-            </h2>
-          </div>
-          {subtitle && (
-            <p className="font-body text-[13px] text-taupe mt-2 max-w-xl">
-              {subtitle}
-            </p>
-          )}
+          <h2 className="font-display text-[28px] lg:text-[36px] font-light text-ink tracking-tight">
+            Complete the set
+          </h2>
         </FadeIn>
 
-        {/* Two cards: image left, name+price right, SELECT A SIZE below image — like Negative */}
+        {/* Two cards: image left, name+price right, SELECT A SIZE below image */}
         <div className="mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
           {products.length === 0 ? (
             <p className="font-body text-[14px] text-taupe col-span-full">
@@ -42,7 +35,7 @@ export default function CompleteTheSetPDP({ products, subtitle }: CompleteTheSet
                 {/* Left: image only */}
                 <Link
                   href={`/${product.category}/${product.slug}`}
-                  className="sm:w-[55%] block relative aspect-[3/4] overflow-hidden bg-sand/20"
+                  className="sm:w-[58%] block relative aspect-[3/4] overflow-hidden bg-sand/20"
                 >
                   <Image
                     src={product.images[0]}
@@ -53,8 +46,8 @@ export default function CompleteTheSetPDP({ products, subtitle }: CompleteTheSet
                   />
                 </Link>
 
-                {/* Right: name + price + SELECT A SIZE button (like Negative) */}
-                <div className="sm:w-[45%] flex flex-col justify-center">
+                {/* Right: name + price + SELECT A SIZE button — aligned with bottom of image */}
+                <div className="sm:w-[42%] flex flex-col justify-end">
                   <Link
                     href={`/${product.category}/${product.slug}`}
                     className="font-body text-[14px] lg:text-[15px] text-ink hover:text-accent transition-colors leading-snug"

@@ -15,50 +15,73 @@ export default function TechnologyStory({ features, productName }: TechnologySto
   return (
     <section className="border-t border-sand bg-white" data-section="the-details-that-disappear">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-20 py-14 lg:py-20">
-        {/* Header — aligned with Complete the set / You may also like */}
+        {/* Header — Aesop-style: overline, title, line under title, subtitle */}
         <FadeIn>
-          <div className="mb-1">
-            <h2 className="font-display text-[22px] lg:text-[26px] font-light text-ink tracking-tight">
-              The details that disappear
-            </h2>
-          </div>
-          <p className="font-body text-[13px] text-taupe mt-2 max-w-xl leading-relaxed">
-            Each element resolved so nothing shows, nothing shifts, nothing presses.
+          <p className="font-body text-[11px] font-medium tracking-[0.2em] uppercase text-taupe text-center">
+            The construction
+          </p>
+          <h2 className="font-display text-[28px] lg:text-[36px] font-light text-ink text-center mt-3 tracking-tight">
+            The details that disappear.
+          </h2>
+          <span className="block w-12 h-px bg-ink/20 mx-auto mt-4" aria-hidden />
+          <p className="font-body text-[14px] lg:text-[15px] text-taupe mt-5 max-w-2xl mx-auto text-center leading-relaxed">
+            Each element resolved so nothing shows, nothing shifts, nothing presses. The result is the absence of the garment itself.
           </p>
         </FadeIn>
 
-        {/* Three columns — slightly smaller images, more spacing between */}
-        <div className="mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-10 lg:gap-16">
-          {displayFeatures.map((feature, index) => (
-            <FadeIn key={feature.number} delay={index * 0.08}>
-              <article className="group flex flex-col">
-                {/* Image — 90% of column width, left-aligned with text */}
-                {feature.image && (
-                  <div className="relative aspect-[4/5] overflow-hidden bg-sand/30 w-full max-w-[90%]">
-                    <Image
-                      src={feature.image}
-                      alt={feature.headline}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                      style={feature.imageObjectPosition ? { objectPosition: feature.imageObjectPosition } : undefined}
-                      sizes="(max-width: 640px) 100vw, 33vw"
-                      unoptimized={feature.image.startsWith('/images/')}
-                    />
-                  </div>
-                )}
+        {/* Two-column alternating rows: image + text with large number */}
+        <div className="mt-12 lg:mt-16 space-y-0">
+          {displayFeatures.map((feature, index) => {
+            const numberLabel = String(index + 1).padStart(2, '0');
+            const imageLeft = index % 2 === 0;
 
-                {/* Heading + description — same width as image above for left/right alignment */}
-                <div className="mt-4 w-full max-w-[90%]">
-                  <h3 className="font-display text-[15px] lg:text-[16px] font-light text-ink tracking-tight">
-                    {feature.headline}
-                  </h3>
-                  <p className="font-body text-[12px] lg:text-[13px] text-taupe leading-relaxed mt-2">
-                    {feature.description}
-                  </p>
+            return (
+              <FadeIn key={feature.number} delay={index * 0.06}>
+                <div
+                  className={`grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-0 ${
+                    index > 0 ? 'border-t border-sand' : ''
+                  }`}
+                >
+                  {/* Image column — larger, top-aligned for Aesop-style presence */}
+                  {feature.image && (
+                    <div
+                      className={`relative aspect-square overflow-hidden bg-stone/30 ${
+                        imageLeft ? 'lg:order-1' : 'lg:order-2'
+                      }`}
+                    >
+                      <Image
+                        src={feature.image}
+                        alt={feature.headline}
+                        fill
+                        className="object-cover transition-transform duration-700 hover:scale-[1.02]"
+                        style={{ objectPosition: index === 0 ? 'center 50%' : 'center 60%' }}
+                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        unoptimized={feature.image.startsWith('/images/')}
+                      />
+                    </div>
+                  )}
+
+                  {/* Text column — Aesop-style: overline, title, line, body, generous spacing */}
+                  <div
+                    className={`flex flex-col justify-center px-6 py-12 lg:py-20 lg:px-14 xl:px-24 bg-warm-white ${
+                      imageLeft ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <p className="font-body text-[11px] font-semibold tracking-[0.18em] uppercase text-ink">
+                      {numberLabel}
+                    </p>
+                    <h3 className="font-display text-[24px] lg:text-[32px] font-light text-ink tracking-tight mt-4 lg:mt-5">
+                      {feature.headline}
+                    </h3>
+                    <span className="block w-14 h-px bg-ink/25 mt-6 lg:mt-8" aria-hidden />
+                    <p className="font-body text-[14px] lg:text-[15px] text-taupe leading-loose mt-6 lg:mt-8 max-w-lg">
+                      {feature.description}
+                    </p>
+                  </div>
                 </div>
-              </article>
-            </FadeIn>
-          ))}
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ export default function YouMayAlsoLikePDP({ products }: YouMayAlsoLikePDPProps) 
     <section className="border-t border-sand bg-white" data-section="you-may-also-like">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-20 py-14 lg:py-20">
         <FadeIn>
-          <h2 className="font-display text-[22px] lg:text-[26px] font-light text-ink tracking-tight">
+          <h2 className="font-display text-[28px] lg:text-[36px] font-light text-ink tracking-tight">
             You may also like
           </h2>
         </FadeIn>
